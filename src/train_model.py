@@ -14,7 +14,7 @@ import tensorflow as tf
 from sklearn.model_selection import train_test_split
 from tensorflow.keras import layers, models
 
-from data_loader import load_traffic_data
+from src.data_loader import load_traffic_data
 
 # Suppress general Keras/Python user warnings
 warnings.filterwarnings('ignore', category=UserWarning)
@@ -27,7 +27,7 @@ DATA_PATH = os.path.join(BASE_DIR, "data", "dataset")
 print("Fetching data using data loader.py...")
 X, y = load_traffic_data(DATA_PATH)
 
-# Normalize pixels to 0.0 - 1.0
+# Normalise pixels to 0.0 - 1.0
 # X = X / 255.0
 
 # Convert text labels to unique numbers using NumPy
@@ -84,7 +84,7 @@ model.add(layers.Dense(
     128, 
     activation='relu',
     kernel_regularizer=tf.keras.regularizers.l2(0.001)))
-# Increased to 0.5 to stop the model from memorizing the background details
+# Increased to 0.5 to stop the model from memorising the background details
 model.add(layers.Dropout(0.6))
 
 # Output layer matching your 16 unique traffic sign classes

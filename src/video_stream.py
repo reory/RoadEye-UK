@@ -28,6 +28,9 @@ from src.predict import get_dynamic_class_names
 
 
 class VideoStreamProcessor:
+    """Process video streams for real-time AI inference."""
+
+
     def __init__(self, model_path, source=0, target_fps=30, img_size=(224, 224)):
         self.source = source
         self.target_fps = target_fps
@@ -55,6 +58,7 @@ class VideoStreamProcessor:
         # filter out erratic 1-frame jumps
         self.history_len = 10
         self.class_history = deque(maxlen=self.history_len)
+
 
     def inference_worker(self):
         """Background thread dedicated entirely to heavy Keras model calculations."""
@@ -122,6 +126,7 @@ class VideoStreamProcessor:
 
             self.crop_queue.task_done()
 
+
     def find_sign_candidates(self, frame, roi_x1, roi_y1, roi_x2, roi_y2, max_candidates=3):
         """Cheap color+contour based candidate detector."""
 
@@ -135,8 +140,10 @@ class VideoStreamProcessor:
         hsv = cv2.cvtColor(small, cv2.COLOR_BGR2HSV)
         lower_red1, upper_red1 = np.array([0, 70, 50]), np.array([10, 255, 255])
         lower_red2, upper_red2 = np.array([170, 70, 50]), np.array([180, 255, 255])
-        mask = cv2.inRange(hsv, lower_red1, upper_red1) | cv2.inRange(hsv, lower_red2, upper_red2)
-
+        mask = cv2.bitwise_or(
+            cv2.inRange(hsv, lower_red1, upper_red1), 
+            cv2.inRange(hsv, lower_red2, upper_red2),
+        )
         # Single iteration closing to prevent adjacent red masses from joining together
         kernel = np.ones((3, 3), np.uint8)
         mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel, iterations=1)
@@ -184,6 +191,7 @@ class VideoStreamProcessor:
         # Keep only the highest scoring few
         candidates.sort(key=lambda t: t[0], reverse=True)
         return [(x1, y1, x2, y2, hole) for _, hole, x1, y1, x2, y2 in candidates[:max_candidates]]
+
 
     def process_stream(self):
         """Main thread: purely handles smooth 30 FPS video parsing and UI rendering."""

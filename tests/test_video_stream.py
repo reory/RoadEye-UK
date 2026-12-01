@@ -28,14 +28,14 @@ def mock_stream_setup(tmp_path):
 
 
 def test_init_raises_file_not_found():
-    """Verify initialization fails gracefully if the model path is missing."""
+    """Verify initialisation fails gracefully if the model path is missing."""
 
     with pytest.raises(FileNotFoundError):
         VideoStreamProcessor(model_path="non_existent_model_file.keras")
 
 
 def test_init_success(mock_stream_setup):
-    """Verify processor initialization and class name mapping."""
+    """Verify processor initialisation and class name mapping."""
 
     model_path, _, _ = mock_stream_setup
     processor = VideoStreamProcessor(model_path=model_path)
@@ -93,6 +93,8 @@ def test_inference_worker_cycle(mock_imwrite, mock_stream_setup):
 
     # Monitor queue and terminate worker loop after processing is complete
     def stop_worker():
+        """Stop the worker after queued tasks have completed."""
+
         processor.crop_queue.join()
         processor.is_running = False
 

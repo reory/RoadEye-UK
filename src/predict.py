@@ -9,16 +9,26 @@ os.environ['TF_NUM_INTEROP_THREADS'] = '1'
 
 # DYNAMICALLY FILTER THE WINDOWS GPU / WSL2 WARNING FROM STDERR
 class WarningFilterStream:
+    """Filter selected warning messages from stderr output."""
+
     def __init__(self, target_stream):
         self.target_stream = target_stream
     def write(self, message):
+        """Suppress selected warnings before writing output."""
+
         if "Please use WSL2" in message or "TensorFlow-DirectML plugin" in message:
             return
         if "tf.placeholder is deprecated" in message:
             return
         self.target_stream.write(message)
     def flush(self):
+        """Flush the wrapped output stream."""
+
         self.target_stream.flush()
+
+    def close(self):
+        """Compatibility method for test cleanup."""
+
 
 sys.stderr = WarningFilterStream(sys.stderr)
 

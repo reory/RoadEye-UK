@@ -14,9 +14,9 @@ cd roadeye-uk
 
 ### Set up virtual environment & dependencies:
 ```Bash
-uv venv
+py 3.12 venv venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-uv pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
 ---
@@ -26,8 +26,7 @@ Code Style & Quality
 Use ruff for fast linting and code formatting:
 
 ```Bash
-uv run ruff check .
-uv run ruff format .
+ruff check .
 ```
 ### Testing Requirement
 All new features, bug fixes, or modifications to src/ must include corresponding tests in tests/:
@@ -35,7 +34,7 @@ All new features, bug fixes, or modifications to src/ must include corresponding
 Run tests locally before opening a pull request:
 
 ```Bash
-uv run pytest
+pytest
 ```
 Ensure all tests pass and coverage does not drop below 85%.
 
