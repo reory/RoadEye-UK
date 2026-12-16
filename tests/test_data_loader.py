@@ -3,7 +3,6 @@ import pytest  #noqa
 from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 from PIL import Image
-
 from src.data_loader import load_traffic_data
 
 # Blacklist of words that Windows handles as system hardware devices instead of folders

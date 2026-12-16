@@ -1,0 +1,33 @@
+[project]
+name = "roadeye-uk"
+version = "0.1.0"
+description = "RoadEye-UK is a real-time traffic sign detection system for UK driving footage."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.5.5",
+    "opencv-python>=5.1.0.95",
+    "pillow>=13.0.0",
+    "pytest-env>=1.11.1",
+    "ruff>=0.17.7",
+    "scikit-learn>=1.10.0",
+    "tensorflow>=2.22.0",
+    "tqdm>=4.70.2",
+    "ty>=1.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.175.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+python_files = ["test_*.py"]
+addopts = "--cov=src --cov-report=term-missing -v"
+env = [
+    "ABSL_LOGGING_SET_UP=1",
+]

@@ -123,7 +123,7 @@ cd roadeye-uk
 Ensure you have your environment configured, then run:
 
 ```Bash
-pip install -r requirements.txt
+uv sync
 ```
 ### Verify Asset Placement:
 Place your trained classification model inside the models/ folder as traffic_sign_model.keras.
@@ -163,7 +163,7 @@ debug_crops/crop_43_road_work_93pct_at_729_491.jpg
 ## 🧪 Testing
 - Type Pytest in the terminal to run the Pytest suite
 ```Bash 
-pytest
+uv run pytest
 ```
 
 ---

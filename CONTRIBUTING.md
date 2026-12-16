@@ -14,9 +14,9 @@ cd roadeye-uk
 
 ### Set up virtual environment & dependencies:
 ```Bash
-py 3.12 venv venv
+uv venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+uv sync
 ```
 
 ---
@@ -34,7 +34,7 @@ All new features, bug fixes, or modifications to src/ must include corresponding
 Run tests locally before opening a pull request:
 
 ```Bash
-pytest
+uv run pytest
 ```
 Ensure all tests pass and coverage does not drop below 85%.
 
